@@ -1,0 +1,53 @@
+name: Autograding Tests
+on:
+  - push
+  - repository_dispatch
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Test Filter
+      id: test-filter
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test Filter
+        setup-command: ''
+        command: "./test_filter.sh"
+        timeout: 10
+
+    - name: Test Valid Email
+      id: test-valid-email
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test Valid Email
+        setup-command: ''
+        command: "./test_valid_email.sh"
+        timeout: 10
+
+    - name: Test Extract Domain
+      id: test-extract-domain
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test Extract Domain
+        setup-command: ''
+        command: "./test_extract_domain.sh"
+        timeout: 10
+
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST-FILTER_RESULTS: "${{steps.test-filter.outputs.result}}"
+        TEST-VALID-EMAIL_RESULTS: "${{steps.test-valid-email.outputs.result}}"
+        TEST-EXTRACT-DOMAIN_RESULTS: "${{steps.test-extract-domain.outputs.result}}"
+      with:
+        runners: test-filter,test-valid-email,test-extract-domain
