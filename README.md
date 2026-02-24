@@ -11,7 +11,7 @@ Instructions to this assignment can be found [here](https://it3038c.github.io/mo
 
 - [x] All Unit tests passed.
 - [x] Filled out the self-evaluation.
-- [ x Filled out the self-reflection.
+- [x] Filled out the self-reflection.
 
 ## Self-Evaluation
 
