@@ -14,11 +14,12 @@ input_file="email_list.txt"
   # 6. The @ symbol separates the username and the domain name
   # 7. The . separates the domain name and the top-level domain (TLD)
   # 8. The regular expression should match the entire email address
-email_regex=
+email_regex="^[a-zA-Z0-9]+([._%+-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*\.[a-z]{2,}$"
 # use grep to filter and display valid email addresses using the $email_regex variable
-valid_email_count=
+valid_email_count=$(grep -E -c "$email_regex" "$input_file")
 # use grep to filter and display invalid email addresses using the $email_regex variable
-invalid_emails=
+invalid_emails=$(grep -E -v "$email_regex" "$input_file")
+
 
 echo "Number of valid email addresses: $valid_email_count"
 echo "Invalid email addresses: "
